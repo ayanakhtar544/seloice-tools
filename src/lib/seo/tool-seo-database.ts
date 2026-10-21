@@ -3774,6 +3774,227 @@ export const ALL_TOOL_SEO: ToolSEOInput[] = [
     "bestPractices": [
       "Use 4-up for presentation slides and 2-up for dense textbook pages."
     ]
+  },
+  {
+    "slug": "pdf-merger",
+    "name": "PDF Merger",
+    "shortTitle": "PDF Merger",
+    "category": "Utility",
+    "tagline": "Combine multiple PDFs into one file instantly",
+    "description": "Merge multiple PDF files into a single document in seconds. Drag to reorder pages, rename the output, and download — all processed locally in your browser with zero uploads.",
+    "seoTitle": "Free PDF Merger — Combine PDFs Online Instantly | Seloice",
+    "h1": "Free Online PDF Merger",
+    "metaDescription": "Merge multiple PDF files into one document free. Drag to reorder, rename output, download instantly. 100% local — no uploads, no sign-up.",
+    "primaryKeyword": "pdf merger",
+    "semanticKeywords": [
+      "combine pdf files",
+      "merge pdf online",
+      "join pdf documents",
+      "pdf combiner free",
+      "merge pdf without upload"
+    ],
+    "relatedSlugs": ["pdf-grid-maker", "file-converter", "image-compressor"],
+    "features": [
+      "Merge unlimited PDFs",
+      "Drag-to-reorder pages",
+      "Custom output filename",
+      "100% local processing",
+      "No file size limits",
+      "Instant download"
+    ],
+    "howToSteps": [
+      { "title": "Upload PDFs", "desc": "Click or drag and drop your PDF files into the upload zone." },
+      { "title": "Reorder files", "desc": "Drag the file rows to set the exact merge order you want." },
+      { "title": "Name & Merge", "desc": "Enter an output filename and click Merge. The combined PDF downloads immediately." }
+    ],
+    "faqs": [
+      { "question": "Is there a file size or page limit?", "answer": "No. Seloice PDF Merger runs entirely in your browser so there are no server-side limits on file size or page count." },
+      { "question": "Are my PDFs uploaded to any server?", "answer": "Never. All processing happens inside your browser using pdf-lib. Your files stay on your device at all times." },
+      { "question": "Can I merge password-protected PDFs?", "answer": "Password-protected PDFs must be unlocked before merging. Remove the password first using a PDF unlock tool." }
+    ],
+    "benefits": ["No sign-up required", "Privacy-first processing", "Works offline", "Unlimited merges"],
+    "creatorTips": [
+      "Drag the numbered rows to reorder documents before merging.",
+      "Merge lecture slide PDFs with your hand-written notes PDF for an all-in-one study document."
+    ],
+    "troubleshooting": [
+      { "issue": "PDF fails to load", "fix": "The file may be password-protected or corrupt. Try opening it in a PDF viewer first." }
+    ],
+    "useCases": [
+      { "title": "Combine Reports", "desc": "Merge monthly reports or invoices into a single archive PDF." },
+      { "title": "Student Notes", "desc": "Join lecture slide PDFs with supplemental reading for one clean document." }
+    ],
+    "comparisonNote": "Unlike cloud PDF tools that upload your documents to remote servers, Seloice merges PDFs directly in your browser — zero privacy risk.",
+    "featuredSnippet": "To merge PDFs online: upload your files, drag to set order, click Merge, and download the combined PDF — all without any server upload.",
+    "wasmHeavy": false,
+    "videoTool": false,
+    "whyUseContent": "PDF Merger lets you combine any number of PDFs without touching a server. Whether you are assembling a portfolio, consolidating financial reports, or building a study pack, the tool handles it instantly with full page-count visibility and drag-to-reorder control.",
+    "workflowContent": "Upload your PDFs, drag the numbered rows to set the merge order, optionally set a custom output filename, and click Merge. Your combined PDF downloads directly to your device.",
+    "commonMistakes": [
+      "Forgetting to reorder files before merging — check the numbered rows first.",
+      "Uploading password-locked PDFs which cannot be read by the tool."
+    ],
+    "bestPractices": [
+      "Merge related documents together and use a descriptive output filename for easy retrieval.",
+      "Check page counts shown per file to confirm you uploaded the right version."
+    ]
+  },
+  {
+    "slug": "image-compressor",
+    "name": "Image Compressor",
+    "shortTitle": "Image Compressor",
+    "category": "Design",
+    "tagline": "Compress JPEG, PNG, WebP, GIF images with quality control",
+    "description": "Reduce image file sizes without visible quality loss. Supports all major formats — JPEG, PNG, WebP, GIF, BMP, AVIF. Batch compress, convert format, and resize — 100% in-browser.",
+    "seoTitle": "Free Image Compressor — JPEG PNG WebP GIF Batch Compress | Seloice",
+    "h1": "Free Online Image Compressor",
+    "metaDescription": "Compress JPEG, PNG, WebP, GIF and more images free. Set quality 5–100%, convert format, resize by max width. Batch processing, no uploads, no sign-up.",
+    "primaryKeyword": "image compressor",
+    "semanticKeywords": [
+      "compress jpeg online",
+      "png compressor free",
+      "webp converter",
+      "reduce image file size",
+      "batch image optimizer",
+      "image quality reducer"
+    ],
+    "relatedSlugs": ["image-converter", "bg-remover", "photo-editor", "pdf-merger"],
+    "features": [
+      "All image formats (JPEG, PNG, WebP, GIF, BMP, AVIF)",
+      "Quality slider 5–100%",
+      "Output format conversion",
+      "Max-width resize option",
+      "Batch processing",
+      "Per-image savings preview",
+      "100% local — no uploads"
+    ],
+    "howToSteps": [
+      { "title": "Upload images", "desc": "Click or drag and drop any JPEG, PNG, WebP, GIF, BMP, or AVIF files into the drop zone." },
+      { "title": "Adjust settings", "desc": "Set quality (5–100%), choose output format, and optionally set a max width for resizing." },
+      { "title": "Compress & Download", "desc": "Click Compress, see per-file savings, then download individually or all at once." }
+    ],
+    "faqs": [
+      { "question": "Which image formats are supported?", "answer": "JPEG, PNG, WebP, GIF, BMP, and AVIF are all supported for input. You can output as JPEG, PNG, or WebP." },
+      { "question": "Does compression affect image quality?", "answer": "Lowering quality reduces file size at the cost of some detail. A quality of 75–85% is usually unnoticeable for photos. PNG compression is lossless." },
+      { "question": "Can I compress multiple images at once?", "answer": "Yes. Upload as many images as you need and click Compress All to process them in one batch." },
+      { "question": "Are my images uploaded to a server?", "answer": "No. All compression happens inside your browser using the Canvas API. Your images never leave your device." }
+    ],
+    "benefits": [
+      "Faster website load times",
+      "Reduced storage usage",
+      "Format flexibility",
+      "Batch processing",
+      "Privacy-safe — no uploads"
+    ],
+    "creatorTips": [
+      "Use 75–85% quality for social media images — virtually indistinguishable from originals.",
+      "Convert PNGs to WebP for 30–50% smaller files with the same transparency support.",
+      "Set a 1920px max width for web hero images to keep them crisp on all screens."
+    ],
+    "troubleshooting": [
+      { "issue": "Compressed file is larger than original", "fix": "This can happen with PNG because PNG compression is lossless. Switch to JPEG or WebP output for smaller sizes." },
+      { "issue": "GIF loses animation after compression", "fix": "Canvas-based compression flattens GIF animation to a single frame. For animated GIFs use a dedicated GIF optimizer." }
+    ],
+    "useCases": [
+      { "title": "Web Performance", "desc": "Compress hero images and thumbnails to speed up page load and improve Core Web Vitals." },
+      { "title": "Social Media", "desc": "Reduce image file sizes for Instagram, Twitter, or LinkedIn posts without visible quality loss." },
+      { "title": "Storage Saving", "desc": "Bulk compress a photo library to free up disk space while maintaining visual quality." }
+    ],
+    "comparisonNote": "Unlike cloud compressors that upload your photos to external servers, Seloice compresses everything locally in your browser using the native Canvas API.",
+    "featuredSnippet": "To compress images online: upload your JPEG, PNG, or WebP files, set quality (75% recommended), click Compress, and download the optimized images — all without any server upload.",
+    "wasmHeavy": false,
+    "videoTool": false,
+    "whyUseContent": "Image Compressor gives creators and developers precise control over file size vs. quality. With batch processing, format conversion, and resize in one tool, it eliminates the need for Photoshop or cloud services for everyday image optimization tasks.",
+    "workflowContent": "Set your quality level and output format, upload images (or drag and drop), click Compress All, review the per-file savings percentage, then download individually or all at once with a single click.",
+    "commonMistakes": [
+      "Setting quality too low (below 50%) for portrait photos — faces show visible artifacts.",
+      "Expecting PNG output to be significantly smaller — PNG is lossless; use JPEG or WebP for size reduction."
+    ],
+    "bestPractices": [
+      "Start at 80% quality and reduce until the visual difference becomes noticeable.",
+      "Use WebP output for web images — it delivers the best quality-to-size ratio of all formats."
+    ]
+  },
+  {
+    "slug": "ppt-smart-notes",
+    "name": "PPT to Smart Notes",
+    "shortTitle": "PPT Smart Notes",
+    "category": "AI",
+    "tagline": "Turn lecture PowerPoints into AI-generated study notes instantly",
+    "description": "Upload your classroom lecture PPTX and get AI-powered short notes, detailed explanations, formula sheets, important points, quick revision summaries, and practice questions. Fully private — slides are parsed in your browser.",
+    "seoTitle": "PPT to Smart Notes — AI Lecture Notes Generator Free | Seloice",
+    "h1": "Free PPT to Smart Notes Generator",
+    "metaDescription": "Convert PowerPoint lecture slides to smart study notes instantly using AI. Get short notes, formulas, MCQs, and quick revision. Free, private, no upload to server.",
+    "primaryKeyword": "ppt to notes",
+    "semanticKeywords": [
+      "convert ppt to notes",
+      "powerpoint to study notes",
+      "lecture slides to notes ai",
+      "pptx notes generator",
+      "ai study notes from slides",
+      "exam notes from powerpoint"
+    ],
+    "relatedSlugs": ["pdf-grid-maker", "speech-to-text", "mp4-to-text", "viral-hooks"],
+    "features": [
+      "6 note types: Short Notes, Detailed, Formula Sheet, Important Points, Quick Revision, Practice Questions",
+      "Multi-language output (English, Hindi, Urdu & more)",
+      "Batch processing for large presentations",
+      "Editable notes with copy, print & PDF download",
+      "Per-section regeneration",
+      "100% private — slides parsed in browser",
+      "Slide-number references preserved"
+    ],
+    "howToSteps": [
+      { "title": "Upload PPTX", "desc": "Drag and drop or click to upload your PowerPoint (.pptx) lecture file." },
+      { "title": "Choose note type", "desc": "Select from 6 output types: Short Notes, Detailed Notes, Formula Sheet, Important Points, Quick Revision, or Practice Questions." },
+      { "title": "Set language & detail", "desc": "Pick your preferred language and level of detail (Concise, Standard, Thorough)." },
+      { "title": "Generate & export", "desc": "Click Generate. Edit if needed, then copy, download as Markdown, or print as PDF." }
+    ],
+    "faqs": [
+      { "question": "Which file formats are supported?", "answer": "Currently .pptx (PowerPoint Open XML) format is supported. .ppt (older binary format) support is limited." },
+      { "question": "Are my slides uploaded to any server?", "answer": "No. Your PPTX is parsed entirely inside your browser using JavaScript. No slide content is ever sent to our servers — only the extracted text is sent to the AI." },
+      { "question": "How large a presentation can I use?", "answer": "The tool handles presentations of any size by processing slides in batches of 30, so even 200-slide decks are supported." },
+      { "question": "Can I get notes in Hindi or Urdu?", "answer": "Yes! Select your preferred language before generating. The AI writes notes in Hindi, Urdu, Marathi, Bengali, Telugu, Tamil, Gujarati, or Kannada. Technical terms remain in English." },
+      { "question": "Can I edit the generated notes?", "answer": "Yes. Switch to Edit mode using the toggle in the notes toolbar to modify any section before downloading." }
+    ],
+    "benefits": [
+      "Exam-ready notes in seconds",
+      "Supports 9 languages",
+      "Multiple note formats in one tool",
+      "Editable and downloadable output",
+      "Privacy-first — no file uploads",
+      "Works on any subject"
+    ],
+    "creatorTips": [
+      "Generate Formula Sheet first for STEM subjects — it catches all equations automatically.",
+      "Use Practice Questions output to self-test before exams.",
+      "Set Detail Level to Thorough for complex topics and Concise for quick overviews."
+    ],
+    "troubleshooting": [
+      { "issue": "No text extracted from slides", "fix": "Make sure your PPTX uses actual text boxes, not embedded images of text. Image-based slides cannot be parsed." },
+      { "issue": "Formula sheet is empty", "fix": "The tool only finds text-based formulas. If your equations are images or drawn shapes, they won't appear." },
+      { "issue": "Generation is slow", "fix": "Large presentations (100+ slides) are processed in batches and may take 30-60 seconds. This is normal." }
+    ],
+    "useCases": [
+      { "title": "Student Exam Prep", "desc": "Convert 5 weeks of lecture slides into organized, exam-ready notes in minutes." },
+      { "title": "Formula Revision", "desc": "Extract all equations from a physics or math lecture into a clean formula sheet for last-minute revision." },
+      { "title": "Practice Testing", "desc": "Auto-generate MCQs and short-answer questions from the lecture to test your understanding." }
+    ],
+    "comparisonNote": "Unlike generic AI chat tools that require manual copy-paste, Seloice PPT Smart Notes reads your entire presentation structure automatically and generates slide-referenced, organized study materials.",
+    "featuredSnippet": "To convert PowerPoint to study notes: upload your .pptx file, select note type (Short Notes, Detailed, Formula Sheet, etc.), choose language, and click Generate. Notes are ready in under 60 seconds.",
+    "wasmHeavy": false,
+    "videoTool": false,
+    "discoverTitle": "AI Study Notes from Slides",
+    "whyUseContent": "PPT Smart Notes eliminates the most tedious part of studying — converting dense lecture slides into readable, exam-focused notes. Whether you need a concise cheat sheet, a thorough topic explanation, or an auto-generated formula sheet, the tool handles everything in seconds using state-of-the-art AI.",
+    "workflowContent": "Upload your PPTX → slides are parsed locally → choose your note type → AI generates structured, slide-referenced notes → edit if needed → copy, print, or download as Markdown.",
+    "commonMistakes": [
+      "Uploading image-based slides (screenshots embedded in PPTX) — text cannot be extracted from images.",
+      "Not using slide-number references when studying — always trace notes back to the original slide."
+    ],
+    "bestPractices": [
+      "Generate multiple note types for the same presentation (e.g., Detailed Notes for study + Quick Revision for the day before the exam).",
+      "Use the Edit mode to highlight or annotate sections after generation."
+    ]
   }
 ];
 

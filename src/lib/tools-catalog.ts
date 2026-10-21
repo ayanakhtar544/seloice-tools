@@ -1,10 +1,12 @@
 import type { LucideIcon } from 'lucide-react';
 import {
   AudioWaveform,
+  BookOpen,
   Download,
   Eraser,
   FileArchive,
   FileText,
+  FilePlus2,
   Grid,
   Hash,
   Image as ImageIcon,
@@ -105,11 +107,14 @@ const SLUG_ICONS: Record<string, LucideIcon> = {
   'grid-maker': Grid,
   'hashtag-extractor': Hash,
   'hashtag-generator': Sparkles,
+  'image-compressor': ImageIcon,
   'image-converter': ImageIcon,
   'mp4-to-mp3': Music,
   'mp4-to-text': FileText,
   'photo-editor': Wand2,
   'pdf-grid-maker': Grid,
+  'pdf-merger': FilePlus2,
+  'ppt-smart-notes': BookOpen,
   'qr-generator': QrCode,
   'reel-downloader': Download,
   'reel-fitter': Maximize,
@@ -154,6 +159,9 @@ const TOOL_BADGES: Partial<Record<string, string>> = {
   'viral-hooks': 'AI',
   'speech-to-text': 'PRO',
   'pdf-grid-maker': 'STUDENT FAV 📚',
+  'pdf-merger': 'NEW',
+  'image-compressor': 'NEW',
+  'ppt-smart-notes': 'AI ✨',
 };
 
 const TOOL_COLORS: Partial<Record<string, string>> = {
@@ -173,6 +181,7 @@ const TOOL_COLORS: Partial<Record<string, string>> = {
   'photo-editor': 'bg-indigo-600',
   'bg-remover': 'bg-purple-500',
   'image-converter': 'bg-violet-600',
+  'image-compressor': 'bg-amber-500',
   'grid-maker': 'bg-pink-400',
   'color-extractor': 'bg-yellow-400',
   'safe-zone': 'bg-teal-400',
@@ -181,6 +190,8 @@ const TOOL_COLORS: Partial<Record<string, string>> = {
   'speech-to-text': 'bg-green-500',
   'file-converter': 'bg-blue-500',
   'pdf-grid-maker': 'bg-rose-500',
+  'pdf-merger': 'bg-violet-600',
+  'ppt-smart-notes': 'bg-emerald-600',
 };
 
 const CATEGORY_COLORS: Record<ToolCategory, string> = {

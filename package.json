@@ -24,6 +24,7 @@
     "framer-motion": "^12.38.0",
     "groq-sdk": "^1.2.0",
     "html-to-image": "^1.11.13",
+    "jszip": "^3.10.2",
     "konva": "^10.3.0",
     "lucide-react": "^1.14.0",
     "next": "16.2.6",
@@ -41,6 +42,7 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
+    "@types/jszip": "^3.4.0",
     "@types/node": "^20",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19",

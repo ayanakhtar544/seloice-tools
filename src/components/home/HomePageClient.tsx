@@ -332,7 +332,7 @@ export default function HomePageClient() {
           ))}
         </motion.div>
 
-      </section>
+ o      </section>
 
       {/* 🔥 THE HIGHLIGHTED PREMIUM TOOLS SECTION */}
       <section className="relative py-12 px-3 sm:px-4 md:px-8 max-w-[1440px] mx-auto z-10">
