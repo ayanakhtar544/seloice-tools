@@ -14,17 +14,17 @@ export interface StaticPageSEO {
 export const STATIC_PAGES: StaticPageSEO[] = [
   {
     path: '/',
-    title: 'Seloice Tools — Free AI Creator Toolkit (26+ Tools) | Video, Reels & YouTube',
+    title: 'Seloice Tools — Free AI Creator Toolkit (35+ Tools) | Video, PDF & AI Notes',
     description:
-      'Free browser tools for YouTube & Instagram creators: video editor, reel downloader, auto captions, compressors & AI hooks. No watermark. Works on mobile.',
-    keywords: ['creator tools', 'free video editor online', 'youtube downloader', 'reel downloader'],
+      'Free browser tools for YouTube & Instagram creators: video editor, reel downloader, auto captions, PPT and PDF smart notes, PDF merger, file compressor & AI hooks. No watermark. Works on mobile.',
+    keywords: ['creator tools', 'free video editor online', 'youtube downloader', 'reel downloader', 'ppt to notes', 'pdf merger', 'file compressor'],
   },
   {
     path: '/tools',
-    title: 'All Creator Tools — 26+ Free Video, AI & Download Utilities | Seloice',
+    title: 'All Creator Tools — 35+ Free Video, AI, PDF & Image Utilities | Seloice',
     description:
-      'Browse every Seloice tool: YouTube downloader, Instagram reel saver, video compressor, auto captions, background remover & more. 100% free in-browser.',
-    keywords: ['free creator tools', 'online video tools'],
+      'Browse every Seloice tool: YouTube downloader, Instagram reel saver, video compressor, auto captions, PPT and PDF smart notes, PDF merger, file compressor & more. 100% free in-browser.',
+    keywords: ['free creator tools', 'online video tools', 'ppt smart notes', 'pdf merger online', 'file compressor free'],
   },
   {
     path: '/blogs',

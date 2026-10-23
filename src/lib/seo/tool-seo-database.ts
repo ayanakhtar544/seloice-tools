@@ -3841,43 +3841,47 @@ export const ALL_TOOL_SEO: ToolSEOInput[] = [
   },
   {
     "slug": "image-compressor",
-    "name": "Image Compressor",
-    "shortTitle": "Image Compressor",
+    "name": "File Compressor",
+    "shortTitle": "File Compressor",
     "category": "Design",
-    "tagline": "Compress JPEG, PNG, WebP, GIF images with quality control",
-    "description": "Reduce image file sizes without visible quality loss. Supports all major formats — JPEG, PNG, WebP, GIF, BMP, AVIF. Batch compress, convert format, and resize — 100% in-browser.",
-    "seoTitle": "Free Image Compressor — JPEG PNG WebP GIF Batch Compress | Seloice",
-    "h1": "Free Online Image Compressor",
-    "metaDescription": "Compress JPEG, PNG, WebP, GIF and more images free. Set quality 5–100%, convert format, resize by max width. Batch processing, no uploads, no sign-up.",
-    "primaryKeyword": "image compressor",
+    "tagline": "Compress images and optimize PDF files in your browser",
+    "description": "Batch-compress JPEG, PNG, WebP, GIF, BMP, and AVIF images with quality control, output conversion, and resizing. Optimize PDF structure locally in your browser.",
+    "seoTitle": "Free File Compressor — Images & PDF | Seloice",
+    "h1": "Free Online File Compressor",
+    "metaDescription": "Compress JPEG, PNG, WebP, GIF and more images, or optimize PDFs free. Batch processing, image quality controls, resizing, no uploads.",
+    "primaryKeyword": "file compressor",
     "semanticKeywords": [
       "compress jpeg online",
       "png compressor free",
       "webp converter",
       "reduce image file size",
       "batch image optimizer",
+      "compress PDF online",
+      "PDF optimizer free",
       "image quality reducer"
     ],
     "relatedSlugs": ["image-converter", "bg-remover", "photo-editor", "pdf-merger"],
     "features": [
-      "All image formats (JPEG, PNG, WebP, GIF, BMP, AVIF)",
-      "Quality slider 5–100%",
-      "Output format conversion",
-      "Max-width resize option",
+      "Image compression (JPEG, PNG, WebP, GIF, BMP, AVIF)",
+      "PDF structure optimization",
+      "Image quality slider 5–100%",
+      "Image output format conversion",
+      "Image max-width resize option",
       "Batch processing",
-      "Per-image savings preview",
+      "Per-file savings preview",
       "100% local — no uploads"
     ],
     "howToSteps": [
-      { "title": "Upload images", "desc": "Click or drag and drop any JPEG, PNG, WebP, GIF, BMP, or AVIF files into the drop zone." },
-      { "title": "Adjust settings", "desc": "Set quality (5–100%), choose output format, and optionally set a max width for resizing." },
+      { "title": "Upload files", "desc": "Click or drag and drop supported image files or PDFs into the drop zone." },
+      { "title": "Adjust image settings", "desc": "For images, set quality (5–100%), choose output format, and optionally set a max width." },
       { "title": "Compress & Download", "desc": "Click Compress, see per-file savings, then download individually or all at once." }
     ],
     "faqs": [
-      { "question": "Which image formats are supported?", "answer": "JPEG, PNG, WebP, GIF, BMP, and AVIF are all supported for input. You can output as JPEG, PNG, or WebP." },
-      { "question": "Does compression affect image quality?", "answer": "Lowering quality reduces file size at the cost of some detail. A quality of 75–85% is usually unnoticeable for photos. PNG compression is lossless." },
-      { "question": "Can I compress multiple images at once?", "answer": "Yes. Upload as many images as you need and click Compress All to process them in one batch." },
-      { "question": "Are my images uploaded to a server?", "answer": "No. All compression happens inside your browser using the Canvas API. Your images never leave your device." }
+      { "question": "Which file formats are supported?", "answer": "Images in JPEG, PNG, WebP, GIF, BMP, and AVIF formats and PDF files are supported. Images can be output as JPEG, PNG, or WebP." },
+      { "question": "How are PDFs compressed?", "answer": "PDFs are rewritten with optimized object streams in your browser. Existing embedded images are not recompressed, so size savings depend on the PDF." },
+      { "question": "Does image compression affect quality?", "answer": "Lowering quality reduces file size at the cost of some detail. A quality of 75–85% is usually unnoticeable for photos. PNG compression is lossless." },
+      { "question": "Can I compress multiple files at once?", "answer": "Yes. Add images and PDFs together, then process the batch in your browser." },
+      { "question": "Are my files uploaded to a server?", "answer": "No. All compression and PDF optimization happen in your browser. Your files never leave your device." }
     ],
     "benefits": [
       "Faster website load times",
@@ -3900,12 +3904,12 @@ export const ALL_TOOL_SEO: ToolSEOInput[] = [
       { "title": "Social Media", "desc": "Reduce image file sizes for Instagram, Twitter, or LinkedIn posts without visible quality loss." },
       { "title": "Storage Saving", "desc": "Bulk compress a photo library to free up disk space while maintaining visual quality." }
     ],
-    "comparisonNote": "Unlike cloud compressors that upload your photos to external servers, Seloice compresses everything locally in your browser using the native Canvas API.",
-    "featuredSnippet": "To compress images online: upload your JPEG, PNG, or WebP files, set quality (75% recommended), click Compress, and download the optimized images — all without any server upload.",
+    "comparisonNote": "Unlike cloud compressors that upload your files to external servers, Seloice processes images with the Canvas API and optimizes PDFs locally in your browser.",
+    "featuredSnippet": "To compress files online: add supported images or PDFs, adjust image quality and resizing if needed, click Compress, and download the optimized files — all without server uploads.",
     "wasmHeavy": false,
     "videoTool": false,
-    "whyUseContent": "Image Compressor gives creators and developers precise control over file size vs. quality. With batch processing, format conversion, and resize in one tool, it eliminates the need for Photoshop or cloud services for everyday image optimization tasks.",
-    "workflowContent": "Set your quality level and output format, upload images (or drag and drop), click Compress All, review the per-file savings percentage, then download individually or all at once with a single click.",
+    "whyUseContent": "File Compressor gives creators and developers local, batch processing for images and PDFs. Images support quality control, format conversion, and resizing; PDFs are optimized by rewriting their structure.",
+    "workflowContent": "Upload images and PDFs, set the quality and output format for images, click Compress, review per-file size changes, then download files individually or all at once.",
     "commonMistakes": [
       "Setting quality too low (below 50%) for portrait photos — faces show visible artifacts.",
       "Expecting PNG output to be significantly smaller — PNG is lossless; use JPEG or WebP for size reduction."
@@ -3917,22 +3921,24 @@ export const ALL_TOOL_SEO: ToolSEOInput[] = [
   },
   {
     "slug": "ppt-smart-notes",
-    "name": "PPT to Smart Notes",
+    "name": "PPT & PDF Smart Notes",
     "shortTitle": "PPT Smart Notes",
     "category": "AI",
-    "tagline": "Turn lecture PowerPoints into AI-generated study notes instantly",
-    "description": "Upload your classroom lecture PPTX and get AI-powered short notes, detailed explanations, formula sheets, important points, quick revision summaries, and practice questions. Fully private — slides are parsed in your browser.",
-    "seoTitle": "PPT to Smart Notes — AI Lecture Notes Generator Free | Seloice",
-    "h1": "Free PPT to Smart Notes Generator",
-    "metaDescription": "Convert PowerPoint lecture slides to smart study notes instantly using AI. Get short notes, formulas, MCQs, and quick revision. Free, private, no upload to server.",
-    "primaryKeyword": "ppt to notes",
+    "tagline": "Turn lecture PowerPoints and PDFs into AI-generated study notes",
+    "description": "Upload a PowerPoint or text-based PDF and get AI-powered short notes, detailed explanations, formula sheets, important points, quick revision summaries, and practice questions. Documents are parsed in your browser.",
+    "seoTitle": "PPT & PDF Smart Notes — AI Lecture Notes Generator | Seloice",
+    "h1": "Free PPT & PDF Smart Notes Generator",
+    "metaDescription": "Convert PowerPoint slides or text-based PDF pages to study notes with AI. Generate short notes, formulas, MCQs, and revision summaries in multiple languages.",
+    "primaryKeyword": "pdf and ppt to notes",
     "semanticKeywords": [
       "convert ppt to notes",
       "powerpoint to study notes",
       "lecture slides to notes ai",
       "pptx notes generator",
       "ai study notes from slides",
-      "exam notes from powerpoint"
+      "exam notes from powerpoint",
+      "pdf to study notes",
+      "AI notes from PDF pages"
     ],
     "relatedSlugs": ["pdf-grid-maker", "speech-to-text", "mp4-to-text", "viral-hooks"],
     "features": [
@@ -3941,18 +3947,18 @@ export const ALL_TOOL_SEO: ToolSEOInput[] = [
       "Batch processing for large presentations",
       "Editable notes with copy, print & PDF download",
       "Per-section regeneration",
-      "100% private — slides parsed in browser",
-      "Slide-number references preserved"
+      "Documents parsed in the browser; extracted text is sent to the AI",
+      "Slide and page references preserved",
     ],
     "howToSteps": [
-      { "title": "Upload PPTX", "desc": "Drag and drop or click to upload your PowerPoint (.pptx) lecture file." },
+      { "title": "Upload a document", "desc": "Drag and drop a PowerPoint (.pptx) or text-based PDF lecture file." },
       { "title": "Choose note type", "desc": "Select from 6 output types: Short Notes, Detailed Notes, Formula Sheet, Important Points, Quick Revision, or Practice Questions." },
       { "title": "Set language & detail", "desc": "Pick your preferred language and level of detail (Concise, Standard, Thorough)." },
       { "title": "Generate & export", "desc": "Click Generate. Edit if needed, then copy, download as Markdown, or print as PDF." }
     ],
     "faqs": [
-      { "question": "Which file formats are supported?", "answer": "Currently .pptx (PowerPoint Open XML) format is supported. .ppt (older binary format) support is limited." },
-      { "question": "Are my slides uploaded to any server?", "answer": "No. Your PPTX is parsed entirely inside your browser using JavaScript. No slide content is ever sent to our servers — only the extracted text is sent to the AI." },
+      { "question": "Which file formats are supported?", "answer": "PowerPoint (.pptx) and text-based PDF files are supported. Scanned PDFs that contain only images cannot be parsed yet." },
+      { "question": "Is my document uploaded?", "answer": "The source file is parsed in your browser and is not uploaded. Extracted text is sent to the AI service to generate notes." },
       { "question": "How large a presentation can I use?", "answer": "The tool handles presentations of any size by processing slides in batches of 30, so even 200-slide decks are supported." },
       { "question": "Can I get notes in Hindi or Urdu?", "answer": "Yes! Select your preferred language before generating. The AI writes notes in Hindi, Urdu, Marathi, Bengali, Telugu, Tamil, Gujarati, or Kannada. Technical terms remain in English." },
       { "question": "Can I edit the generated notes?", "answer": "Yes. Switch to Edit mode using the toggle in the notes toolbar to modify any section before downloading." }
@@ -3971,7 +3977,7 @@ export const ALL_TOOL_SEO: ToolSEOInput[] = [
       "Set Detail Level to Thorough for complex topics and Concise for quick overviews."
     ],
     "troubleshooting": [
-      { "issue": "No text extracted from slides", "fix": "Make sure your PPTX uses actual text boxes, not embedded images of text. Image-based slides cannot be parsed." },
+      { "issue": "No text extracted", "fix": "Make sure your PPTX uses text boxes or your PDF contains selectable text. Scanned pages and embedded images cannot be parsed." },
       { "issue": "Formula sheet is empty", "fix": "The tool only finds text-based formulas. If your equations are images or drawn shapes, they won't appear." },
       { "issue": "Generation is slow", "fix": "Large presentations (100+ slides) are processed in batches and may take 30-60 seconds. This is normal." }
     ],
@@ -3980,15 +3986,15 @@ export const ALL_TOOL_SEO: ToolSEOInput[] = [
       { "title": "Formula Revision", "desc": "Extract all equations from a physics or math lecture into a clean formula sheet for last-minute revision." },
       { "title": "Practice Testing", "desc": "Auto-generate MCQs and short-answer questions from the lecture to test your understanding." }
     ],
-    "comparisonNote": "Unlike generic AI chat tools that require manual copy-paste, Seloice PPT Smart Notes reads your entire presentation structure automatically and generates slide-referenced, organized study materials.",
-    "featuredSnippet": "To convert PowerPoint to study notes: upload your .pptx file, select note type (Short Notes, Detailed, Formula Sheet, etc.), choose language, and click Generate. Notes are ready in under 60 seconds.",
+    "comparisonNote": "Unlike generic AI chat tools that require manual copy-paste, Seloice PPT & PDF Smart Notes extracts text from PowerPoint slides and PDF pages in your browser, then generates referenced study materials.",
+    "featuredSnippet": "To convert a PowerPoint or PDF to study notes: upload a .pptx or text-based .pdf file, choose a note type and language, and click Generate.",
     "wasmHeavy": false,
     "videoTool": false,
-    "discoverTitle": "AI Study Notes from Slides",
-    "whyUseContent": "PPT Smart Notes eliminates the most tedious part of studying — converting dense lecture slides into readable, exam-focused notes. Whether you need a concise cheat sheet, a thorough topic explanation, or an auto-generated formula sheet, the tool handles everything in seconds using state-of-the-art AI.",
-    "workflowContent": "Upload your PPTX → slides are parsed locally → choose your note type → AI generates structured, slide-referenced notes → edit if needed → copy, print, or download as Markdown.",
+    "discoverTitle": "AI Study Notes from Slides and PDFs",
+    "whyUseContent": "PPT & PDF Smart Notes eliminates the most tedious part of studying — converting dense lecture slides and PDF pages into readable, exam-focused notes. Generate a concise cheat sheet, a thorough topic explanation, a formula sheet, or practice questions.",
+    "workflowContent": "Upload a PowerPoint or text-based PDF → text is extracted in your browser → choose your note type → AI generates structured, page- or slide-referenced notes → edit and export.",
     "commonMistakes": [
-      "Uploading image-based slides (screenshots embedded in PPTX) — text cannot be extracted from images.",
+      "Uploading scanned PDFs or image-based slides — text cannot be extracted from images.",
       "Not using slide-number references when studying — always trace notes back to the original slide."
     ],
     "bestPractices": [

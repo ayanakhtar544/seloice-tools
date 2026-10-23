@@ -2,9 +2,9 @@
 import PptSmartNotesClient from './PptSmartNotesClient';
 
 export const metadata = {
-  title: 'PPT to Smart Notes — AI-Powered Lecture Notes Generator | Seloice',
+  title: 'PPT & PDF Smart Notes — AI Lecture Notes Generator | Seloice',
   description:
-    'Upload your PowerPoint lecture and get AI-generated short notes, detailed notes, formula sheets, important points, quick revision, and practice questions. Free, private, exam-ready.',
+    'Upload a PowerPoint or text-based PDF and generate AI short notes, detailed notes, formula sheets, important points, revision summaries, and practice questions.',
 };
 
 export default function PptSmartNotesPage() {

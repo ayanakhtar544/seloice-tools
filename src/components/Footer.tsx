@@ -35,7 +35,7 @@ export default function Footer() {
           <ul className="space-y-4 text-gray-500 font-bold text-sm">
             {/* 🔥 ADDED BLOG LINK HERE */}
             <li><Link href="/blogs" className="text-emerald-400 hover:text-emerald-300 transition-colors flex items-center gap-2 justify-center md:justify-start">Seloice Insights <span className="text-[8px] bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20">BLOG</span></Link></li>
-            <li><Link href="/tools" className="hover:text-indigo-400 transition-colors">All 28+ Tools</Link></li>
+            <li><Link href="/tools" className="hover:text-indigo-400 transition-colors">All 35+ Tools</Link></li>
             <li><Link href="/#features" className="hover:text-indigo-400 transition-colors">Features</Link></li>
             <li><Link href="/#faq" className="hover:text-indigo-400 transition-colors">FAQ</Link></li>
           </ul>
@@ -44,6 +44,9 @@ export default function Footer() {
         <div className="md:col-span-2 text-center md:text-left">
           <h4 className="font-black text-xs uppercase tracking-[0.2em] mb-6 text-white">Tool Categories</h4>
           <ul className="space-y-4 text-gray-500 font-bold text-sm">
+            <li><Link href="/tools/ppt-smart-notes" className="hover:text-emerald-400 transition-colors">PPT Smart Notes ✨</Link></li>
+            <li><Link href="/tools/pdf-merger" className="hover:text-indigo-400 transition-colors">PDF Merger</Link></li>
+            <li><Link href="/tools/image-compressor" className="hover:text-indigo-400 transition-colors">File Compressor</Link></li>
             <li><Link href="/tools/yt-downloader" className="hover:text-indigo-400 transition-colors">Download Tools</Link></li>
             <li><Link href="/tools/video-compressor" className="hover:text-indigo-400 transition-colors">Editing Tools</Link></li>
             <li><Link href="/tools/auto-captions" className="hover:text-indigo-400 transition-colors">AI Tools</Link></li>

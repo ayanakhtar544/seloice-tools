@@ -2,9 +2,9 @@
 import ImageCompressorClient from './ImageCompressorClient';
 
 export const metadata = {
-  title: 'Free Image Compressor — JPEG, PNG, WebP, GIF | Seloice',
+  title: 'Free File Compressor — Images & PDF | Seloice',
   description:
-    'Compress images of any format (JPEG, PNG, WebP, GIF, BMP) with quality control and optional resizing. Batch process multiple images. 100% free & private — no uploads.',
+    'Compress JPEG, PNG, WebP, GIF, BMP, and AVIF images or optimize PDFs in your browser. Batch processing, quality controls, and resizing. Free and private.',
 };
 
 export default function ImageCompressorPage() {

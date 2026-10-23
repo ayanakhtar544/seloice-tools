@@ -107,7 +107,7 @@ const SLUG_ICONS: Record<string, LucideIcon> = {
   'grid-maker': Grid,
   'hashtag-extractor': Hash,
   'hashtag-generator': Sparkles,
-  'image-compressor': ImageIcon,
+  'image-compressor': FileArchive,
   'image-converter': ImageIcon,
   'mp4-to-mp3': Music,
   'mp4-to-text': FileText,

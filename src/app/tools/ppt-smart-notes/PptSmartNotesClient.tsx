@@ -4,6 +4,7 @@ import React, { useState, useRef, useCallback, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import ToolInterfaceShell from '@/components/seo/ToolInterfaceShell';
 import { parsePptx, type SlideData } from '@/lib/pptxParser';
+import { parsePdf } from '@/lib/pdfParser';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 type NoteType =
@@ -168,8 +169,8 @@ export default function PptSmartNotesClient() {
 
   // ── File handling ────────────────────────────────────────────────────────
   const processFile = useCallback(async (f: File) => {
-    if (!f.name.match(/\.(ppt|pptx)$/i)) {
-      setErrorMsg('Please upload a .ppt or .pptx file.');
+    if (!f.name.match(/\.(ppt|pptx|pdf)$/i)) {
+      setErrorMsg('Please upload a .ppt, .pptx, or .pdf file.');
       setStatus('error');
       return;
     }
@@ -182,13 +183,18 @@ export default function PptSmartNotesClient() {
     setEditableContent({});
 
     try {
-      const parsedSlides = await parsePptx(f);
+      const isPdf = /\.pdf$/i.test(f.name);
+      const parsedSlides = isPdf ? await parsePdf(f) : await parsePptx(f);
       if (parsedSlides.length === 0) {
-        throw new Error('No readable text found in this presentation. Check that the file is a valid PPTX with text content.');
+        throw new Error(
+          isPdf
+            ? 'No selectable text found in this PDF. Scanned/image-only PDFs are not supported yet.'
+            : 'No readable text found in this presentation. Check that the file is a valid PPTX with text content.',
+        );
       }
       setSlides(parsedSlides);
       setProgress(100);
-      setProgressMsg(`✅ ${parsedSlides.length} slides ready`);
+      setProgressMsg(`✅ ${parsedSlides.length} ${isPdf ? 'pages' : 'slides'} ready`);
       setStatus('done');
     } catch (err: any) {
       setErrorMsg(err.message || 'Failed to parse presentation');
@@ -227,7 +233,8 @@ export default function PptSmartNotesClient() {
         }
 
         const partResults: string[] = [];
-        const presentationTitle = file?.name.replace(/\.(pptx?)/i, '') || 'Lecture';
+        const presentationTitle = file?.name.replace(/\.(pptx?|pdf)$/i, '') || 'Lecture';
+        const sourceType = /\.pdf$/i.test(file?.name || '') ? 'pdf' : 'presentation';
 
         for (let bi = 0; bi < batches.length; bi++) {
           const pct = Math.round(((bi + 0.5) / batches.length) * 90);
@@ -244,6 +251,7 @@ export default function PptSmartNotesClient() {
             body: JSON.stringify({
               slides: batches[bi],
               noteType,
+              sourceType,
               language,
               detailLevel,
               presentationTitle,
@@ -294,7 +302,7 @@ export default function PptSmartNotesClient() {
   const downloadPdf = (noteType: NoteType) => {
     const content = editableContent[noteType] || notesCache[noteType]?.content || '';
     const label = NOTE_TYPES.find((n) => n.id === noteType)?.label || noteType;
-    const title = file?.name.replace(/\.(pptx?)/i, '') || 'Lecture';
+    const title = file?.name.replace(/\.(pptx?|pdf)$/i, '') || 'Lecture';
 
     const html = `<!DOCTYPE html><html><head>
 <meta charset="utf-8">
@@ -331,7 +339,7 @@ ${markdownToHtml(content)}
   const downloadMarkdown = (noteType: NoteType) => {
     const content = editableContent[noteType] || notesCache[noteType]?.content || '';
     const label = NOTE_TYPES.find((n) => n.id === noteType)?.label || noteType;
-    const title = file?.name.replace(/\.(pptx?)/i, '') || 'Lecture';
+    const title = file?.name.replace(/\.(pptx?|pdf)$/i, '') || 'Lecture';
     const blob = new Blob([`# ${title} — ${label}\n\n${content}`], { type: 'text/markdown' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -377,13 +385,13 @@ ${markdownToHtml(content)}
               <span>🤖</span> Powered by Groq LLaMA 70B
             </div>
             <h2 className="text-4xl md:text-6xl font-black italic tracking-tighter mb-4 uppercase">
-              PPT{' '}
+              PPT + PDF{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400">
                 SMART NOTES
               </span>
             </h2>
             <p className="text-zinc-400 text-sm md:text-base max-w-2xl mx-auto font-medium">
-              Upload your lecture PowerPoint — get AI-generated short notes, detailed explanations, formula sheets, practice questions & more. Instant. Private. Exam-ready.
+              Upload a PowerPoint or text-based PDF — get AI-generated short notes, detailed explanations, formula sheets, practice questions & more.
             </p>
           </div>
 
@@ -410,17 +418,17 @@ ${markdownToHtml(content)}
                     <IconPresentation className={`w-10 h-10 ${isDragging ? 'text-emerald-300' : 'text-zinc-400'}`} />
                   </div>
                   <h3 className="text-xl font-bold text-white mb-2">
-                    {isDragging ? 'Drop your presentation here!' : 'Upload PowerPoint Presentation'}
+                    {isDragging ? 'Drop your file here!' : 'Upload PowerPoint or PDF'}
                   </h3>
                   <p className="text-zinc-500 text-sm text-center max-w-xs">
-                    Supports <span className="text-zinc-300 font-mono">.pptx</span> format · Parsed locally, never uploaded to any server
+                    Supports <span className="text-zinc-300 font-mono">.pptx</span> and <span className="text-zinc-300 font-mono">.pdf</span> · Files are parsed in your browser; extracted text is sent to AI
                   </p>
                   <div className="mt-5 px-6 py-2.5 bg-emerald-500/15 border border-emerald-500/30 rounded-full text-emerald-300 text-sm font-bold">
                     Browse Files
                   </div>
                   <input
                     type="file"
-                    accept=".ppt,.pptx,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation"
+                    accept=".ppt,.pptx,.pdf,application/pdf,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation"
                     ref={fileInputRef}
                     onChange={handleFileChange}
                     className="hidden"
@@ -463,7 +471,7 @@ ${markdownToHtml(content)}
               >
                 <div className="bg-[#0a0a0f]/80 backdrop-blur-xl border border-white/10 rounded-3xl p-8 text-center">
                   <IconLoader className="w-10 h-10 text-emerald-400 animate-spin mx-auto mb-4" />
-                  <p className="text-white font-bold mb-2">Parsing presentation…</p>
+                  <p className="text-white font-bold mb-2">Reading document…</p>
                   <p className="text-zinc-500 text-sm">{file?.name}</p>
                   <div className="mt-4 bg-white/5 rounded-full h-2 overflow-hidden">
                     <motion.div
@@ -480,7 +488,7 @@ ${markdownToHtml(content)}
 
           {/* ── Step 3: Main workspace (slides parsed) ──────────────────────── */}
           <AnimatePresence>
-            {(status === 'done' || status === 'generating') && slides.length > 0 && (
+            {(status === 'done' || status === 'generating' || (status === 'error' && slides.length > 0)) && slides.length > 0 && (
               <motion.div
                 key="workspace"
                 initial={{ opacity: 0, y: 16 }}
@@ -493,7 +501,9 @@ ${markdownToHtml(content)}
                     <IconPresentation className="w-5 h-5 text-emerald-400 flex-shrink-0" />
                     <div>
                       <p className="text-white text-sm font-bold truncate max-w-[280px] md:max-w-none">{file?.name}</p>
-                      <p className="text-zinc-500 text-xs">{slides.length} slides parsed · {(file?.size || 0) > 0 ? `${((file?.size || 0) / 1024 / 1024).toFixed(2)} MB` : ''}</p>
+                      <p className="text-zinc-500 text-xs">
+                        {slides.length} {file?.name.toLowerCase().endsWith('.pdf') ? 'pages' : 'slides'} parsed · {(file?.size || 0) > 0 ? `${((file?.size || 0) / 1024 / 1024).toFixed(2)} MB` : ''}
+                      </p>
                     </div>
                   </div>
                   <button
@@ -652,7 +662,7 @@ ${markdownToHtml(content)}
                             <div>
                               <p className="text-white font-bold text-sm">{NOTE_TYPES.find((n) => n.id === activeTab)?.label}</p>
                               <p className="text-zinc-600 text-xs">
-                                {currentNote.slideCount} slides · Generated {currentNote.generatedAt.toLocaleTimeString()}
+                                {currentNote.slideCount} {file?.name.toLowerCase().endsWith('.pdf') ? 'pages' : 'slides'} · Generated {currentNote.generatedAt.toLocaleTimeString()}
                               </p>
                             </div>
                           </div>
@@ -736,7 +746,7 @@ ${markdownToHtml(content)}
                 <details className="mt-6 group">
                   <summary className="cursor-pointer flex items-center gap-2 text-xs font-bold text-zinc-500 uppercase tracking-widest hover:text-zinc-300 transition-colors">
                     <IconChevronRight className="w-4 h-4 group-open:rotate-90 transition-transform" />
-                    Show parsed slides ({slides.length})
+                    Show parsed {file?.name.toLowerCase().endsWith('.pdf') ? 'pages' : 'slides'} ({slides.length})
                   </summary>
                   <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-2 max-h-[400px] overflow-y-auto custom-scrollbar pr-1">
                     {slides.map((s) => (

@@ -7,7 +7,8 @@ import {
   Download, Type, Music, Video, RefreshCcw, Scissors, Image as ImageIcon, 
   Hash, Sparkles, Zap, Maximize, Mic, QrCode, Shield, Grid, MessageSquare,
   Palette, Layout, Star, ArrowUpRight, Smartphone,
-  CheckCircle2, Plus, Minus, MessageCircle, Subtitles, AudioWaveform, Wand2, Search, Crown
+  CheckCircle2, Plus, Minus, MessageCircle, Subtitles, AudioWaveform, Wand2, Search, Crown,
+  BookOpen, FilePlus2, FileStack
 } from 'lucide-react';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
@@ -18,13 +19,15 @@ import Footer from '@/components/Footer';
 // ==========================================
 
 const featuredTools = [
+  { name: 'PPT Smart Notes', icon: <BookOpen />, href: '/tools/ppt-smart-notes', color: 'from-emerald-500 to-teal-600', shadow: 'shadow-emerald-500/20', desc: 'AI notes, formulas & MCQs from your slides.', badge: 'AI ✨' },
   { name: 'PDF Grid Maker', icon: <Grid />, href: '/tools/pdf-grid-maker', color: 'from-red-500 to-rose-500', shadow: 'shadow-rose-500/20', desc: 'Merge 2, 4, or 9 PDF pages onto one sheet.', badge: 'STUDENT FAV 📚' },
+  { name: 'PDF Merger', icon: <FilePlus2 />, href: '/tools/pdf-merger', color: 'from-violet-500 to-indigo-600', shadow: 'shadow-violet-500/20', desc: 'Combine unlimited PDFs. Drag to reorder.', badge: 'NEW' },
+  { name: 'File Compressor', icon: <FileStack />, href: '/tools/image-compressor', color: 'from-amber-500 to-orange-600', shadow: 'shadow-amber-500/20', desc: 'Compress images and optimize PDFs.', badge: 'NEW' },
   { name: 'Photo Editor', icon: <Wand2 />, href: '/tools/photo-editor', color: 'from-indigo-500 to-purple-600', shadow: 'shadow-indigo-500/20', desc: 'Pro layers, filters & advanced crop.', badge: 'PRO' },
   { name: 'Video Editor', icon: <Scissors />, href: '/tools/video-editor', color: 'from-rose-500 to-pink-600', shadow: 'shadow-rose-500/20', desc: 'Trim, crop & edit directly in browser.', badge: 'HOT' },
   { name: 'Auto Captions', icon: <Subtitles />, href: '/tools/auto-captions', color: 'from-cyan-500 to-blue-600', shadow: 'shadow-cyan-500/20', desc: 'Burn AI captions directly into video.', badge: 'AI' },
-  { name: 'Audio Editor', icon: <AudioWaveform />, href: '/tools/audio-editor', color: 'from-emerald-500 to-teal-600', shadow: 'shadow-emerald-500/20', desc: 'Precision trim, EQ & AI voice FX.', badge: 'NEW' },
+  { name: 'Audio Editor', icon: <AudioWaveform />, href: '/tools/audio-editor', color: 'from-emerald-500 to-teal-600', shadow: 'shadow-emerald-500/20', desc: 'Precision trim, EQ & AI voice FX.', badge: 'PRO' },
   { name: 'YT Downloader', icon: <Download />, href: '/tools/yt-downloader', color: 'from-red-500 to-orange-600', shadow: 'shadow-red-500/20', desc: '4K High speed video & audio download.' },
-  { name: 'Reel Saver', icon: <Download />, href: '/tools/reel-downloader', color: 'from-pink-500 to-rose-500', shadow: 'shadow-pink-500/20', desc: 'Fast, no-watermark IG reels saver.' },
 ];
 
 const categories = [
@@ -55,16 +58,26 @@ const categories = [
     ]
   },
   {
-    name: 'Image & Design',
+    name: 'Images & Files',
     icon: <ImageIcon size={20} />,
     tools: [
       { name: 'Chat Mockup', icon: <MessageCircle />, href: '/tools/whatsapp-mockup', color: 'from-[#25D366] to-[#128C7E]', desc: 'Design realistic chat screenshots.', badge: 'HOT' },
-      { name: 'Photo Editor', icon: <Wand2 />, href: '/tools/photo-editor', color: 'from-indigo-500 to-indigo-600', desc: 'Pro layers, filters & crop.', badge: 'NEW' },
+      { name: 'Photo Editor', icon: <Wand2 />, href: '/tools/photo-editor', color: 'from-indigo-500 to-indigo-600', desc: 'Pro layers, filters & crop.', badge: 'PRO' },
       { name: 'BG Remover', icon: <Scissors />, href: '/tools/bg-remover', color: 'from-purple-500 to-purple-600', desc: 'AI background cutout.' },
+      { name: 'File Compressor', icon: <FileStack />, href: '/tools/image-compressor', color: 'from-amber-500 to-amber-600', desc: 'Compress images and optimize PDFs.', badge: 'NEW' },
       { name: 'Image Conv.', icon: <ImageIcon />, href: '/tools/image-converter', color: 'from-violet-500 to-violet-600', desc: 'WebP, PNG, JPG locally.' },
       { name: 'Grid Maker', icon: <Grid />, href: '/tools/grid-maker', color: 'from-pink-400 to-pink-500', desc: 'IG profile grid slicer.' },
       { name: 'Color Grab', icon: <Palette />, href: '/tools/color-extractor', color: 'from-yellow-400 to-yellow-500', desc: 'Extract image palettes.' },
       { name: 'Safe Zone', icon: <Layout />, href: '/tools/safe-zone', color: 'from-teal-400 to-teal-500', desc: 'Check UI visibility.' },
+    ]
+  },
+  {
+    name: 'PDF & AI Study',
+    icon: <BookOpen size={20} />,
+    tools: [
+      { name: 'PPT Smart Notes', icon: <BookOpen />, href: '/tools/ppt-smart-notes', color: 'from-emerald-500 to-teal-600', desc: 'AI notes, formulas & MCQs from slides.', badge: 'AI ✨' },
+      { name: 'PDF Merger', icon: <FilePlus2 />, href: '/tools/pdf-merger', color: 'from-violet-500 to-violet-600', desc: 'Combine PDFs, drag to reorder.', badge: 'NEW' },
+      { name: 'PDF Grid Maker', icon: <Grid />, href: '/tools/pdf-grid-maker', color: 'from-rose-500 to-rose-600', desc: '2-up or 4-up grid for printing.', badge: 'STUDENT FAV 📚' },
     ]
   },
   {

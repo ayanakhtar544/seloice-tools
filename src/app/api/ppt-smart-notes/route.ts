@@ -100,11 +100,14 @@ interface SlideData {
   content: string;
 }
 
-function buildSlideText(slides: SlideData[]): string {
+type SourceType = 'presentation' | 'pdf';
+
+function buildSlideText(slides: SlideData[], sourceType: SourceType): string {
+  const unit = sourceType === 'pdf' ? 'PAGE' : 'SLIDE';
   return slides
     .map(
       (s) =>
-        `--- SLIDE ${s.slideNumber}${s.title ? ` (Title: ${s.title})` : ''} ---\n${s.content}`,
+        `--- ${unit} ${s.slideNumber}${s.title ? ` (Title: ${s.title})` : ''} ---\n${s.content}`,
     )
     .join('\n\n');
 }
@@ -131,12 +134,14 @@ export async function POST(request: Request) {
       language = 'en',
       detailLevel = 'standard',
       presentationTitle = 'Lecture',
+      sourceType,
     } = body as {
       slides: SlideData[];
       noteType: NoteType;
       language?: string;
       detailLevel?: string;
       presentationTitle?: string;
+      sourceType?: SourceType;
     };
 
     if (!slides || !Array.isArray(slides) || slides.length === 0) {
@@ -145,25 +150,35 @@ export async function POST(request: Request) {
     if (!noteType || !NOTE_TYPE_PROMPTS[noteType]) {
       return NextResponse.json({ error: 'Invalid note type' }, { status: 400 });
     }
+    if (sourceType !== undefined && sourceType !== 'presentation' && sourceType !== 'pdf') {
+      return NextResponse.json({ error: 'Invalid source type' }, { status: 400 });
+    }
 
-    const slideText = buildSlideText(slides);
+    const documentType = sourceType === 'pdf' ? 'PDF document' : 'lecture presentation';
+    const referenceName = sourceType === 'pdf' ? 'page' : 'slide';
+    const sourceText = buildSlideText(slides, sourceType || 'presentation');
+    const notePrompt = sourceType === 'pdf'
+      ? NOTE_TYPE_PROMPTS[noteType].replace(/\bslides?\b/gi, (word) =>
+          word.toLowerCase() === 'slides' ? 'pages' : 'page',
+        )
+      : NOTE_TYPE_PROMPTS[noteType];
     const langInstruction = LANGUAGE_INSTRUCTIONS[language] || LANGUAGE_INSTRUCTIONS['en'];
     const detailInstruction = DETAIL_INSTRUCTIONS[detailLevel] || DETAIL_INSTRUCTIONS['standard'];
 
-    const systemPrompt = `You are an expert academic assistant specializing in transforming lecture slides into structured study materials for students.
+    const systemPrompt = `You are an expert academic assistant specializing in transforming lecture material into structured study materials for students.
 Rules you MUST follow:
-1. Base your output STRICTLY on the provided slide content. Do NOT fabricate, invent, or add information not present in the slides.
-2. If something is unclear or missing from the slides, note it as "[Needs verification from original slides]".
+1. Base your output STRICTLY on the provided ${documentType} content. Do NOT fabricate, invent, or add information not present in the source.
+2. If something is unclear or missing from the source, note it as "[Needs verification from original ${referenceName}s]".
 3. ${langInstruction}
 4. ${detailInstruction}
-5. Always preserve slide numbers in your references so students can trace notes back to the original presentation.
+5. Always preserve ${referenceName} numbers in your references so students can trace notes back to the source.
 6. Use clean, well-structured Markdown formatting throughout.
-7. The presentation is titled: "${presentationTitle}".`;
+7. The source is titled: "${presentationTitle}".`;
 
-    const userPrompt = `${NOTE_TYPE_PROMPTS[noteType]}
+    const userPrompt = `${notePrompt}
 
-SLIDE CONTENT:
-${slideText}`;
+${sourceType === 'pdf' ? 'PDF PAGE CONTENT' : 'SLIDE CONTENT'}:
+${sourceText}`;
 
     // Try models in order of quality for this task
     const models = [
